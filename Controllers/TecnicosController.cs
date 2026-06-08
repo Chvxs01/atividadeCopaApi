@@ -2,16 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using CopaApi.Models;
+using CopaHAS.Models;
 using CopaHAS.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace CopaApi.Controllers
+namespace CopaHAS.Controllers
 {
- 
-[ApiController]
-[Route("[COntroller]")]
+    [ApiController]
+    [Route("[controller]")]
 
     public class TecnicosController : ControllerBase
     {
@@ -27,7 +26,7 @@ namespace CopaApi.Controllers
         {
             try
             {
-                List<Tecnico> lista = await _context.TB_TECNICO
+                List<Tecnico> lista = await _context.TB_TECNICOS
                     .Include(s => s.SelecaoIdNavegacao) .ToListAsync();
                 return Ok(lista);
             }

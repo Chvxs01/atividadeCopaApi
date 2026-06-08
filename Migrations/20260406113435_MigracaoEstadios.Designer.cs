@@ -45,7 +45,7 @@ namespace CopaHAS.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TB_ESTADIO", (string)null);
+                    b.ToTable("TB_ESTADIOS", (string)null);
 
                     b.HasData(
                         new

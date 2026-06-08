@@ -13,7 +13,7 @@ namespace CopaHAS.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "TB_ESTADIO",
+                name: "TB_ESTADIOS",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -28,7 +28,7 @@ namespace CopaHAS.Migrations
                 });
 
             migrationBuilder.InsertData(
-                table: "TB_ESTADIO",
+                table: "TB_ESTADIOS",
                 columns: new[] { "Id", "Capacidade", "Cidade", "Nome" },
                 values: new object[,]
                 {
@@ -46,7 +46,7 @@ namespace CopaHAS.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "TB_ESTADIO");
+                name: "TB_ESTADIOS");
         }
     }
 }

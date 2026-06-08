@@ -2,9 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using CopaHAS.Models;
-
-namespace CopaApi.Models
+namespace CopaHAS.Models
 {
     public class Selecao
     {

@@ -4,7 +4,7 @@ using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace CopaApi.Models
+namespace CopaHAS.Models
 {
     public class Jogo
     {

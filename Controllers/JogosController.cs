@@ -3,17 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using CopaApi.DTOs;
-using CopaApi.Models;
+using CopaHAS.Models;
 using CopaHAS.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace CopaApi.Controllers
+namespace CopaHAS.Controllers
 {
-[ApiController]
-[Route("[COntroller]")]
+    [ApiController]
+    [Route("[controller]")]
 
-        
     public class JogosController : ControllerBase
     {
         private readonly DataContext _context;
@@ -23,11 +22,12 @@ namespace CopaApi.Controllers
             _context = context;
         }
 
+        [HttpPost]
         public async Task<IActionResult> Add(Jogo jogo)
         {
             try
             {
-                await _context.TB_JOGO.AddAsync(jogo);
+                await _context.TB_JOGOS.AddAsync(jogo);
                 await _context.SaveChangesAsync();
                 return Ok(jogo);
             }

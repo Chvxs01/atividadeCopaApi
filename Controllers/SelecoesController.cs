@@ -3,17 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
-using CopaApi.Models;
+using CopaHAS.Models;
 using CopaHAS.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-
-namespace CopaApi.Controllers
+namespace CopaHAS.Controllers
 {
 
-[ApiController]
-[Route("[COntroller]")]
+    [ApiController]
+    [Route("[controller]")]
 
     public class SelecoesController : ControllerBase
     {
@@ -30,7 +29,7 @@ namespace CopaApi.Controllers
         {
             try
             {
-                Selecao selecao = await _context.TB_SELECAO
+                Selecao selecao = await _context.TB_SELECOES
                 .FirstOrDefaultAsync(eBusca => eBusca.Id == id);
 
                 return Ok(selecao);
@@ -46,7 +45,7 @@ namespace CopaApi.Controllers
         {
             try
             {
-                List<Selecao> lista = await _context.TB_SELECAO.ToListAsync();
+                List<Selecao> lista = await _context.TB_SELECOES.ToListAsync();
                 return Ok(lista);
             }
             catch (System.Exception ex)

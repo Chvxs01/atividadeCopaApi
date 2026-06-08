@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
-using CopaApi.Models;
 using CopaHAS.Data;
 using CopaHAS.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -27,7 +26,7 @@ namespace CopaHAS.Controllers
         {
             try
             {
-                EstadioController e = await _context.TB_ESTADIO
+                Estadio e = await _context.TB_ESTADIOS
                     .FirstOrDefaultAsync(pBusca => pBusca.Id == id);
 
                 return Ok(e);
@@ -43,7 +42,7 @@ namespace CopaHAS.Controllers
         {
             try
             {
-                List<Estadio> lista = await _context.TB_ESTADIO.ToListAsync();
+                List<Estadio> lista = await _context.TB_ESTADIOS.ToListAsync();
                 return Ok(lista);
             }
             catch (System.Exception ex)
@@ -58,7 +57,7 @@ namespace CopaHAS.Controllers
            
       
 
-                await _context.TB_ESTADIO.AddAsync(novoEstadio);
+                await _context.TB_ESTADIOS.AddAsync(novoEstadio);
                 await _context.SaveChangesAsync();
 
                 return Ok(novoEstadio.Id);
@@ -73,7 +72,7 @@ namespace CopaHAS.Controllers
                 if (estadio.Capacidade >= 100000)
                     return BadRequest("Capacidade não pode ser maior/igual a 100000.");
 
-                _context.TB_ESTADIO.Update(estadio);
+                _context.TB_ESTADIOS.Update(estadio);
                 int linhasAfetadas = await _context.SaveChangesAsync();
 
                 return Ok(linhasAfetadas);
@@ -89,10 +88,10 @@ namespace CopaHAS.Controllers
         {
             try
             {
-                Estadio eRemover = await _context.TB_ESTADIO
+                Estadio eRemover = await _context.TB_ESTADIOS
                     .FirstOrDefaultAsync(p => p.Id == id);
 
-                _context.TB_ESTADIO.Remove(eRemover);
+                _context.TB_ESTADIOS.Remove(eRemover);
                 int linhaAfetadas = await _context.SaveChangesAsync();
                 return Ok(linhaAfetadas);
             }
@@ -102,10 +101,7 @@ namespace CopaHAS.Controllers
             }
         }
 
-        public static implicit operator EstadioController(Estadio v)
-        {
-            throw new NotImplementedException();
-        }
+        
     }
     //Fim da classe controller. Não programe nada aqui.
 }

@@ -21,7 +21,7 @@ namespace CopaHAS.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("CopaApi.Models.Estadio", b =>
+            modelBuilder.Entity("CopaHAS.Models.Estadio", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -42,7 +42,7 @@ namespace CopaHAS.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TB_ESTADIO", (string)null);
+                    b.ToTable("TB_ESTADIOS", (string)null);
 
                     b.HasData(
                         new
